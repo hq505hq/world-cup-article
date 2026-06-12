@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كأس العالم — المحرك الاقتصادي الأضخم في تاريخ الرياضة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold:      #C9A84C;
+      --gold-light:#F0D080;
+      --pitch:     #0A1F0E;
+      --deep:      #071509;
+      --white:     #F5F2EC;
+      --muted:     #A8A89A;
+      --accent:    #E8F5E9;
+      --red:       #C0392B;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--pitch);
+      color: var(--white);
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.85;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,.18) 0%, transparent 70%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 48px,
+          rgba(255,255,255,.025) 48px,
+          rgba(255,255,255,.025) 50px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 48px,
+          rgba(255,255,255,.025) 48px,
+          rgba(255,255,255,.025) 50px
+        );
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,.15);
+      border: 1px solid rgba(201,168,76,.4);
+      color: var(--gold-light);
+      font-size: .8rem;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      letter-spacing: .12em;
+      padding: 6px 20px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      line-height: 1.25;
+      max-width: 820px;
+      position: relative;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      margin-top: 22px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 600px;
+      position: relative;
+    }
+
+    .hero-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 32px auto 0;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: rgba(201,168,76,.2);
+      border-top: 1px solid rgba(201,168,76,.2);
+      border-bottom: 1px solid rgba(201,168,76,.2);
+    }
+
+    .stat-cell {
+      background: var(--deep);
+      padding: 28px 20px;
+      text-align: center;
+      transition: background .2s;
+    }
+
+    .stat-cell:hover { background: #0e2411; }
+
+    .stat-num {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .75rem;
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(201,168,76,.25);
+    }
+
+    h2 {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--white);
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    h2 span { color: var(--gold); }
+
+    p {
+      font-size: 1rem;
+      color: #C8C5BB;
+      margin-bottom: 18px;
+    }
+
+    /* ── PULL QUOTE ── */
+    .pull-quote {
+      border-right: 4px solid var(--gold);
+      margin: 36px 0;
+      padding: 20px 24px;
+      background: rgba(201,168,76,.06);
+      border-radius: 0 8px 8px 0;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1.6;
+    }
+
+    /* ── HIGHLIGHT CARDS ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .card {
+      background: #0e2411;
+      border: 1px solid rgba(201,168,76,.15);
+      border-radius: 12px;
+      padding: 24px 20px;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .card:hover {
+      border-color: rgba(201,168,76,.45);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .card h3 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: .85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ── HIGHLIGHT TAG ── */
+    .tag {
+      display: inline-block;
+      background: rgba(201,168,76,.12);
+      color: var(--gold-light);
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 6px;
+      font-size: .8rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      margin: 3px 2px;
+    }
+
+    /* ── CONCLUSION ── */
+    .conclusion {
+      background: linear-gradient(135deg, #0e2411 0%, #071509 100%);
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: 16px;
+      padding: 48px 36px;
+      margin: 48px 0;
+      text-align: center;
+    }
+
+    .conclusion h2 {
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      margin-bottom: 16px;
+    }
+
+    .conclusion p {
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: .8rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    @media (max-width: 600px) {
+      .pull-quote { font-size: 1rem; }
+      .conclusion { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <span class="hero-badge">⚽ تحليل اقتصادي وسياحي</span>
+  <h1>كأس العالم<br/><em>المحرك الأضخم</em> للاقتصاد العالمي</h1>
+  <p class="hero-sub">
+    لماذا تتنافس الدول بشراسة على استضافة أعظم حدث رياضي في تاريخ البشرية؟
+    الجواب بالأرقام.
+  </p>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- ══════════ STATS ══════════ -->
+<div class="stats-bar">
+  <div class="stat-cell">
+    <span class="stat-num">+5 مليار</span>
+    <span class="stat-label">مشاهد حول العالم</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">$7.5B</span>
+    <span class="stat-label">عائدات فيفا في نسخة واحدة</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">+30%</span>
+    <span class="stat-label">نمو السياحة في دولة المضيف</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">100K+</span>
+    <span class="stat-label">وظيفة مباشرة وغير مباشرة</span>
+  </div>
+</div>
+
+<!-- ══════════ BODY ══════════ -->
+<div class="container">
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="section-eyebrow">المقدمة</div>
+    <h2>أكثر من مجرد كرة قدم — إنها <span>صناعة بمليارات الدولارات</span></h2>
+    <p>
+      كأس العالم لكرة القدم ليس مجرد بطولة رياضية تُقام كل أربع سنوات؛ إنه ظاهرة اقتصادية
+      واجتماعية وسياحية استثنائية تُعيد رسم خريطة الفرص لأي دولة تحظى بشرف استضافته.
+      من استادات تُشيَّد في الصحراء، إلى فنادق تمتلئ قبل أشهر، إلى علامات تجارية تدفع
+      مئات الملايين للظهور لثوانٍ معدودة أمام عيون أكثر من خمسة مليارات إنسان.
+    </p>
+    <p>
+      كل نسخة من البطولة هي اختبار حقيقي لقدرة الدول على التحوّل، وعلى تحويل الحماس الجماهيري
+      إلى عوائد اقتصادية ضخمة تمتد لسنوات بعد انتهاء صافرة الحكم الأخيرة.
+    </p>
+    <div class="pull-quote">
+      "الدول لا تستضيف كأس العالم لأنها تحب كرة القدم — بل لأنها تعرف أن العالم بأسره
+      سيدفع ثمن التذكرة."
+    </div>
+  </section>
+
+  <!-- ECONOMIC -->
+  <section class="section">
+    <div class="section-eyebrow">الأثر الاقتصادي</div>
+    <h2>ضخ مالي هائل يُنعش <span>كل قطاعات الاقتصاد</span></h2>
+    <p>
+      حين تحتضن دولة ما كأس العالم، تنطلق موجة استثمارية غير مسبوقة تطال البنية التحتية،
+      الاتصالات، الضيافة، والنقل. قطر 2022 وحدها ضخّت ما يزيد على <strong style="color:var(--gold-light)">220 مليار دولار</strong>
+      في مشاريع البنية التحتية، وتحوّلت شبه جزيرة صغيرة إلى واجهة عالمية لا تُنسى.
+    </p>
+    <p>
+      ألمانيا 2006 سجّلت نموًا ملحوظًا في الناتج المحلي الإجمالي خلال فترة الاستضافة، فيما
+      أفادت البرازيل بتدفق أكثر من 600,000 سائح أجنبي خلال نسخة 2014 أنفقوا مليارات
+      الريالات والدولارات في المطاعم والفنادق وأسواق الهدايا.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🏗️</span>
+        <h3>البنية التحتية</h3>
+        <p>ملاعب، مطارات، طرق سريعة، وشبكات مواصلات تبقى لعقود بعد البطولة.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏨</span>
+        <h3>قطاع الضيافة</h3>
+        <p>معدلات إشغال فندقي تبلغ 100% في مواسم المباريات الكبرى.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📺</span>
+        <h3>حقوق الإعلام</h3>
+        <p>فيفا تُدرّ مليارات من بيع حقوق البث لشبكات إعلامية حول العالم.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛍️</span>
+        <h3>الاقتصاد الترفيهي</h3>
+        <p>مبيعات الملابس والهدايا والمنتجات الرسمية ترتفع بشكل قياسي.</p>
+      </div>
+    </div>
+
+    <p>
+      والأهم من كل ذلك: كأس العالم يُولّد ما يُعرف بـ<strong style="color:var(--gold-light)">"تأثير الإرث"</strong> —
+      أي الفوائد الاقتصادية التي تستمر لسنوات وعقود، من خلال الاستثمارات التي جُذبت، والسمعة
+      الدولية التي اكتُسبت، والشراكات التجارية التي انطلقت.
+    </p>
+  </section>
+
+  <!-- TOURISM -->
+  <section class="section">
+    <div class="section-eyebrow">الأثر السياحي</div>
+    <h2>الملايين يُسافرون، <span>وعوائد السياحة تقفز</span> للسماء</h2>
+    <p>
+      لا يوجد في التاريخ الحديث حدث واحد يجذب ملايين السياح خلال شهر واحد أكثر من كأس العالم.
+      هذه الملايين لا تأتي فقط لمشاهدة المباريات — بل تأتي لاستكشاف الثقافة، تذوّق المطبخ المحلي،
+      التسوق، وزيارة المعالم السياحية.
+    </p>
+    <p>
+      بحسب تقارير منظمة السياحة العالمية، تشهد دول استضافة كأس العالم نموًا في
+      السياحة يتراوح بين <strong style="color:var(--gold-light)">20% و40%</strong> مقارنةً بالسنوات العادية،
+      وكثيرًا ما يعود السياح مجددًا بعد تجربتهم الأولى المميزة.
+    </p>
+
+    <div class="pull-quote">
+      السائح الذي يزور الدولة لمشاهدة مباراة في كأس العالم يحمل معه صورة ذهنية إيجابية
+      تتحوّل إلى سفراء دعاية مجانية تبثّها منصات التواصل الاجتماعي لكل مجتمعاتهم.
+    </div>
+
+    <p>
+      قطر، على سبيل المثال، تحوّلت من وجهة سياحية شبه مجهولة لدى كثيرين إلى عنوان عالمي
+      بارز على خريطة السياحة الفاخرة. الإعلام الدولي غطّى كل زاوية في الدوحة، ووصلت رسائل
+      التسويق السياحي القطري إلى ملايين المشاهدين مجانًا عبر التغطيات الصحفية.
+    </p>
+
+    <p>الفوائد السياحية لكأس العالم تشمل:</p>
+    <div style="margin: 16px 0;">
+      <span class="tag">📸 ترويج سياحي مجاني عالمي</span>
+      <span class="tag">✈️ ارتفاع حركة المطارات</span>
+      <span class="tag">🍽️ ازدهار المطاعم والكافيهات</span>
+      <span class="tag">🎭 انتعاش الفعاليات الثقافية</span>
+      <span class="tag">🏙️ تطوير وجهات سياحية جديدة</span>
+      <span class="tag">🌍 تحسين الصورة الذهنية للدولة</span>
+    </div>
+  </section>
+
+  <!-- BRAND & SOFT POWER -->
+  <section class="section">
+    <div class="section-eyebrow">القوة الناعمة</div>
+    <h2>كأس العالم سلاح <span>دبلوماسي</span> بامتياز</h2>
+    <p>
+      لا تقتصر أهمية كأس العالم على الأرقام الاقتصادية الباردة؛ فالحدث يُمثّل فرصة
+      ذهبية لا تُعوَّض لبناء القوة الناعمة وتعزيز الحضور الدولي. الدول المضيفة تُوظّف
+      البطولة لتحسين علاقاتها الدبلوماسية، استقطاب الاستثمارات الأجنبية، ونقل رسائل
+      حضارية وثقافية للعالم بأسره.
+    </p>
+    <p>
+      إسبانيا عام 1982، كوريا واليابان 2002، وجنوب إفريقيا 2010 — كلها وظّفت كأس العالم
+      كمنصة لإعادة تعريف هويتها الدولية، وتجاوز صور نمطية أو جروح تاريخية كانت تُثقل
+      سمعتها أمام العالم.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🤝</span>
+        <h3>الدبلوماسية الرياضية</h3>
+        <p>لقاءات القادة والزعماء على هامش المباريات تصنع تحالفات وتُحل نزاعات.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💼</span>
+        <h3>جذب الاستثمار</h3>
+        <p>المستثمرون يتعرفون على فرص العمل ويبنون شراكات خلال رحلات المشاهدة.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎓</span>
+        <h3>التبادل الثقافي</h3>
+        <p>32 ثقافة مختلفة في مكان واحد تُعمّق التفاهم الإنساني وتوسّع الآفاق.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <div class="conclusion">
+    <div class="section-eyebrow" style="justify-content:center; margin-bottom:16px;">الخلاصة</div>
+    <h2>الرهان على كأس العالم رهان <span>لا يُخسر</span></h2>
+    <p>
+      في كل نسخة، يُثبت كأس العالم أنه أبعد ما يكون عن مجرد لعبة. إنه معجزة لوجستية،
+      وثورة اقتصادية، وجسر سياحي بين الشعوب. الدول التي فهمت هذه المعادلة مبكرًا،
+      راكمت ثروة من الفرص لا تنتهي بانتهاء البطولة — بل تبدأ معها.
+    </p>
+    <p style="color: var(--gold-light); font-weight: 600;">
+      السؤال الحقيقي ليس: هل يستحق كأس العالم كل هذه التكاليف؟<br/>
+      بل: كيف تُحوّل بلدك إلى الوجهة القادمة التي يحلم بها العالم؟
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  ✍️ مقال تحليلي متخصص في الاقتصاد الرياضي والسياحة — جميع الحقوق محفوظة
+</footer>
+
+</body>
+</html>
